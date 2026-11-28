@@ -151,7 +151,7 @@ var Exam = (function () {
         timeTaken: "Not recorded"
     };
 
-    localStorage.setItem("examResult", JSON.stringify(result));
+    localStorage.setItem("OS_examResult", JSON.stringify(result));
 
     window.location.href = "result.html";
 }
