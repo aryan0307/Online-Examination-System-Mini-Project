@@ -141,6 +141,7 @@ var Exam = (function () {
     var result = {
         studentName: JSON.parse(localStorage.getItem("currentUser") || "{}").name || "Student",
         examName: data.resultName,
+        subject: "OS",
         score: correct,
         totalMarks: TOTAL,
         correct: correct,
@@ -152,6 +153,7 @@ var Exam = (function () {
     };
 
     localStorage.setItem("OS_examResult", JSON.stringify(result));
+    localStorage.setItem("examResult", JSON.stringify(result));
 
     window.location.href = "result.html";
 }
