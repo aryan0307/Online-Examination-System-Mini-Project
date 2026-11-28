@@ -1,6 +1,18 @@
 
 document.addEventListener("DOMContentLoaded", function () {
-    var result = JSON.parse(localStorage.getItem("examResult"));
+    var path = window.location.pathname;
+
+    var subject = path.includes("OS_Exam_HTML_CSS")
+        ? "OS"
+        : path.includes("DBMS_Exam_HTML_CSS")
+        ? "DBMS"
+        : path.includes("CN_Exam_HTML_CSS")
+        ? "CN"
+        : null;
+    
+    var result = subject
+        ? JSON.parse(localStorage.getItem(subject + "_examResult"))
+        : JSON.parse(localStorage.getItem("examResult"));
 
     if (!result) {
         document.querySelector(".welcome-content p").textContent =
