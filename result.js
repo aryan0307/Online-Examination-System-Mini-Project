@@ -1,6 +1,18 @@
 
 document.addEventListener("DOMContentLoaded", function () {
-    var result = JSON.parse(localStorage.getItem("examResult"));
+    var path = window.location.pathname;
+
+    var subject = path.includes("OS_Exam_HTML_CSS")
+        ? "OS"
+        : path.includes("DBMS_Exam_HTML_CSS")
+        ? "DBMS"
+        : path.includes("CN_Exam_HTML_CSS")
+        ? "CN"
+        : null;
+    
+    var result = subject
+        ? JSON.parse(localStorage.getItem(subject + "_examResult"))
+        : JSON.parse(localStorage.getItem("examResult"));
 
     if (!result) {
         document.querySelector(".welcome-content p").textContent =
@@ -53,7 +65,7 @@ document.addEventListener("DOMContentLoaded", function () {
     details[0].textContent = result.examName;
     details[1].textContent = result.date || new Date().toLocaleDateString();
     details[2].textContent = (result.duration || 30) + " Minutes";
-    details[3].textContent = result.timeTaken
+    details[3].textContent = typeof result.timeTaken === "number"
         ? result.timeTaken + " Minutes"
         : "Not recorded";
     details[4].textContent = total;

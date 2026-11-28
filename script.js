@@ -23,7 +23,7 @@ startButton.addEventListener("click", function() {
 
         if (choice == true) {
             alert("Your examination is starting!");
-            window.location.href = "exam.html";
+            window.location.href = "dashboard.html";
         }
 
     } 
