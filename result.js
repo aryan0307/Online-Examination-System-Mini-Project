@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", function () {
     details[0].textContent = result.examName;
     details[1].textContent = result.date || new Date().toLocaleDateString();
     details[2].textContent = (result.duration || 30) + " Minutes";
-    details[3].textContent = result.timeTaken
+    details[3].textContent = typeof result.timeTaken === "number"
         ? result.timeTaken + " Minutes"
         : "Not recorded";
     details[4].textContent = total;
